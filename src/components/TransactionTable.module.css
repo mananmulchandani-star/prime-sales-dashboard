@@ -1,0 +1,277 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.table thead {
+  background-color: var(--color-table-header);
+}
+
+.table th {
+  padding: 0;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 11px 14px;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.sortButton:hover {
+  background-color: rgba(23, 107, 101, 0.08);
+  color: var(--color-accent);
+}
+
+.sortButton:active {
+  background-color: rgba(23, 107, 101, 0.14);
+}
+
+.sortButtonActive {
+  color: var(--color-accent);
+}
+
+.sortIcon {
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+.sortButtonActive .sortIcon {
+  opacity: 1;
+}
+
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #edf2f7;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: var(--color-surface-subtle);
+}
+
+.table tbody tr:hover {
+  background-color: #eff6f5;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.orderId {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.statusPaid {
+  color: var(--color-paid-text);
+  background-color: var(--color-paid-bg);
+  border-color: var(--color-paid-border);
+}
+
+.statusPending {
+  color: var(--color-pending-text);
+  background-color: var(--color-pending-bg);
+  border-color: var(--color-pending-border);
+}
+
+.statusRefunded {
+  color: var(--color-refunded-text);
+  background-color: var(--color-refunded-bg);
+  border-color: var(--color-refunded-border);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.paginationSummary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.dot {
+  margin: 0 8px;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageButton {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease,
+    transform 100ms ease;
+}
+
+.pageButton:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.pageButton:active:not(:disabled) {
+  transform: translateY(1px);
+  background-color: var(--color-accent-soft);
+}
+
+.pageButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.scrollHint {
+  display: none;
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.stateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 48px 20px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-subtle);
+}
+
+.stateTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.stateText {
+  margin: 0;
+  max-width: 420px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.actionButton {
+  margin-top: 8px;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-surface);
+  background-color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.actionButton:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.actionButton:active {
+  transform: translateY(1px);
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 750ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .scrollHint {
+    display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  .paginationSummary {
+    font-size: 13px;
+  }
+
+  .pageButton {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}

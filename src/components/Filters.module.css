@@ -1,0 +1,106 @@
+.controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) repeat(2, minmax(150px, 185px)) auto;
+  gap: 14px;
+  align-items: center;
+  justify-content: start;
+}
+
+.fieldSearch,
+.fieldSelect {
+  min-width: 0;
+}
+
+.input,
+.select,
+.clearButton {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease,
+    transform 100ms ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.input:hover,
+.select:hover {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface);
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+.select {
+  cursor: pointer;
+}
+
+.clearButton {
+  width: auto;
+  min-width: 128px;
+  padding: 0 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.clearButton:active {
+  transform: translateY(1px);
+  background-color: var(--color-accent-soft);
+}
+
+.clearButtonActive {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .clearButton {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .controls {
+    gap: 10px;
+  }
+
+  .input,
+  .select,
+  .clearButton {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 340px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
