@@ -118,7 +118,14 @@ Tested in built-in Chromium webview browser across **1440×900**, **768×900**, 
 - **Test Case 6 (Pagination)**: Passed — Verified Page 1 `Previous` disabled, `Next` advanced to Page 2 (`PR-1179` first), `Previous` returned to Page 1, single-page boundary (`Fashion + Refunded`, 10 rows) disabled both buttons, and changing filter from Page 2 reset to Page 1.
 - **Test Case 7 (Responsive & Keyboard)**: Passed — Measured `scrollWidth <= innerWidth` with zero page-level overflow at `390×844`, `768×900`, and `1440×900`; verified local table horizontal scrolling on `390×844` (`316px` scroll region containing `680px` table) and complete keyboard `Tab` focus flow.
 - **Test Case 8 (Console Check)**: Passed — Observed **0 console errors**, **0 page errors**, and **0 console warnings**.
-- **Test Case 9 (Live Deployment Verification)**: **Pending external deployment** — Local production preview (`vite preview`) passed all checks; repeat verification against the live Vercel/Netlify URL once deployed.
+- **Test Case 9 (Live Deployment Verification — `https://prime-sales-dashboard.vercel.app`)**: **Passed** — Verified live production build on Vercel (`dpl_C7QjFUzGkXasMxQCieczC3FFsK8K`): public HTTP 200 load with no auth gate, `₹6,11,679` / `240` / `₹3,823` / `22` baseline cards, `Amount` desc/asc sorting (`₹12,495` / `₹499`), trimmed search (`"  pr-1240  "`), `Electronics + Paid` (`50` orders, `₹2,07,706` revenue, `₹4,154` avg), `Refunded orders` card toggle (`22` <-> `240`), Page 1/2 pagination, `390×844` responsive layout with local table scroll and no page overflow, `0` failed network requests (`5/5` HTTP < 400), and `0` browser `ConsoleErrors` in the headless webview runner.
+
+---
+
+## Live Deployment
+
+- **Production URL**: https://prime-sales-dashboard.vercel.app
+- **Alternate Alias**: https://prime-sales-dashboard-sbnm.vercel.app
 
 ---
 
@@ -126,4 +133,4 @@ Tested in built-in Chromium webview browser across **1440×900**, **768×900**, 
 
 - Uses the static client-side mock dataset (`public/data/transactions.json`) with no backend API, authentication, or order editing persistence.
 - `Average paid order` displays rounded whole-rupee INR values (`Math.round(paidRevenue / paidCount)`) for consistency with integer order amounts and compact mobile card sizing.
-- Deployment to Vercel/Netlify, pushing to a remote GitHub repository, and sharing the final Google Drive folder require authorized user account credentials.
+- Pushing the local Git repository to GitHub and uploading/sharing the submission folder on Google Drive require your authenticated GitHub and Google Drive accounts.
